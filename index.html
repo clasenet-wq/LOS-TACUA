@@ -138,6 +138,15 @@
       padding-left: 16px;
       margin-bottom: 32px;
     }
+    .sub-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--oro);
+      border-left: 5px solid var(--rojo);
+      padding-left: 16px;
+      margin: 44px 0 26px;
+    }
 
     /* ── GRID ── */
     .menu-grid {
@@ -531,6 +540,9 @@
   <section id="comidas" class="section active">
     <h2 class="section-title">Comidas</h2>
     <div class="menu-grid" id="grid-comidas"></div>
+
+    <h3 class="sub-title">Especialidades</h3>
+    <div class="menu-grid" id="grid-especialidades"></div>
   </section>
 
   <!-- BEBIDAS -->
@@ -582,36 +594,45 @@
 <script>
   /* ── DATA (prices in Quetzales) ── */
   const comidas = [
-    { id:'tc', name:'Tacos de Birria',  prices:[20],  emoji:'🌮',
-      desc:'Tres tortillas de maíz con tierna carne de res guisada, acompañados de cilantro, cebolla y consumé para sumergir.', img:'tacos-birria.jpg' },
-    { id:'br', name:'Birria Ramen',     prices:[30],  emoji:'🍜', badge:'Especial',
-      desc:'Fusión mexicano-japonesa con caldo rojo picante o semi-picante, carne deshebrada, fideos, cilantro y cebolla.', img:'birria-ramen.jpg' },
+    { id:'tc', name:'Tacos',            prices:[20],  emoji:'🌮',
+      desc:'Tacos de pollo, tacos al Pastor y tacos de birria, servidos con cilantro y cebolla.', img:'tacos-birria.jpg' },
     { id:'tp', name:'Tacos al Pastor',  prices:[18],  emoji:'🌯',
       desc:'Tradicionales tacos con carne de cerdo marinada al estilo trompo, rábano, cilantro y cebolla.', img:'tacos-pastor.jpg' },
-    { id:'bu', name:'Burritos',         prices:[18,25], emoji:'🫔',
-      desc:'Q18: Wraps grandes rellenos de arroz, pollo, lechuga fresca y guarniciones. Q25 (Mixto): Wraps rellenos de carne, pollo, lechuga y guarniciones.', img:'burritos.jpg' },
+    { id:'bu', name:'Burritos',         prices:[20,25], emoji:'🫔',
+      desc:'De pollo Q.20.00 y mixto Q.25.00. Wraps rellenos de arroz, lechuga fresca y guarniciones.', img:'burritos.jpg' },
+    { id:'pz', name:'Pizza',            prices:[50,70], emoji:'🍕',
+      desc:'Pepperoni, Jamón, Hawaiana, Mixta. Con carne Q.70.00. Extra queso +Q.15.00.', img:'pizza.jpg' },
+  ];
+
+  const especialidades = [
     { id:'gr', name:'Gringas',          prices:[20,25], emoji:'🧀',
       desc:'Quesadillas de harina rellenas de carne al pastor y queso gratinado derretido, servidas en triángulos.', img:'gringas.jpg' },
-    { id:'pz', name:'Pizza',            prices:[50],  emoji:'🍕', badge:'Nuevo',
-      desc:'Pizza artesanal con salsa de tomate casera, mozzarella derretida. Pepperoni, Jamón, Mixto, Hawaiana.', img:'pizza.jpg' },
     { id:'al', name:'Alitas BBQ',       prices:[30],  emoji:'🍗',
       desc:'Alitas de pollo bañadas en salsa BBQ o picante, servidas con aderezo ranch y vegetales frescos.', img:'alitas.jpg' },
+    { id:'br', name:'Birria Ramen',     prices:[30],  emoji:'🍜',
+      desc:'Fusión mexicano-japonesa con caldo rojo picante o semi-picante, carne deshebrada, fideos, cilantro y cebolla.', img:'birria-ramen.jpg' },
+    { id:'qs', name:'Quesabirria',      prices:[25],  emoji:'🧀',
+      desc:'Tortilla dorada con carne de res guisada y queso derretido, acompañada de consomé.', img:'quesobirria.jpg' },
+    { id:'pp', name:'Porción de papas', prices:[15],  emoji:'🍟',
+      desc:'Crujiente porción de papas fritas.', img:'papas.jpg' },
+    { id:'sp', name:'Salchipapas',      prices:[18],  emoji:'🌭',
+      desc:'Papas fritas con salchichas, perfectas para compartir.', img:'salchipapas.jpg' },
   ];
 
   const bebidas = [
-    { id:'cf', name:'Café',      prices:[5],  emoji:'☕',
-      desc:'Café negro aromático recién preparado, intenso y perfecto para acompañar cualquier platillo.', img:'cafe.jpg' },
-    { id:'ca', name:'Capuchino', prices:[10], emoji:'🫗',
-      desc:'Espresso con leche vaporizada y espuma cremosa, decorado con arte latte.', img:'capuchino.jpg' },
+    { id:'cf', name:'Café',      prices:[5,8,8,10], emoji:'☕',
+      desc:'Café negro aromático recién preparado, intenso y perfecto para acompañar cualquier platillo. Negro Q.5.00, con leche Q.8.00, con cremora Q.8.00 y capuchino Q.10.00.', img:'cafe.jpg' },
+    { id:'gs', name:'Gaseosas',  prices:[5],  emoji:'🥤',
+      desc:'Refresco frío para acompañar tu comida.', img:'gaseosas.jpg' },
+    { id:'sm', name:'Smoothie',  prices:[15], emoji:'🍓',
+      desc:'Fresa, oreo y café.', img:'smoothie.jpg' },
     { id:'li', name:'Licuados',  prices:[10], emoji:'🥛',
       desc:'Frutas naturales: fresa, banano o mixto. Preparados con leche o agua.', img:'licuados.jpg' },
-    { id:'sm', name:'Smoothie',  prices:[15], emoji:'🍓', badge:'Popular',
-      desc:'Bebida espesa de frutos rojos, oreo, café, con crema batida y toppings de berries frescos.', img:'smoothie.jpg' },
   ];
 
   /* prices are editable live – stored here */
   const prices = {};
-  [...comidas, ...bebidas].forEach(i => { prices[i.id] = [...i.prices]; });
+  [...comidas, ...especialidades, ...bebidas].forEach(i => { prices[i.id] = [...i.prices]; });
 
   /* ── BUILD CARDS ── */
   function buildGrid(items, gridId) {
@@ -619,13 +640,14 @@
     grid.innerHTML = items.map(item => `
       <div class="menu-item">
         <div class="img-wrap">
+          ${item.img ? `
           <img
             src="${item.img}"
             alt="${item.name}"
             loading="lazy"
             onload="this.classList.add('loaded')"
             onerror="this.style.display='none'"
-          >
+          >` : ''}
           <div class="img-emoji">${item.emoji}</div>
         </div>
         <!-- ${item.badge ? `<div class="item-badge">${item.badge}</div>` : ''} -->
@@ -660,6 +682,7 @@
   }
 
   buildGrid(comidas, 'grid-comidas');
+  buildGrid(especialidades, 'grid-especialidades');
   buildGrid(bebidas, 'grid-bebidas');
 
   /* ── PRICE EDIT ── */
@@ -683,7 +706,7 @@
 
   /* ── CART ── */
   const cart = {};
-  const allItems = [...comidas, ...bebidas];
+  const allItems = [...comidas, ...especialidades, ...bebidas];
   function getItem(id) { return allItems.find(i => i.id === id); }
 
   function addToCart(id) {
